@@ -6,6 +6,8 @@ import mongoose from 'mongoose';
 import 'dotenv/config';
 import { clerkMiddleware } from '@clerk/express'
 import { connectDB } from './config/db.js';
+import path from 'path';
+import invoiceRouter from './routes/invoiceRouter.js';
 const app = express();
 
 
@@ -18,6 +20,11 @@ app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 
 //db
 connectDB();
+
+//routes
+app.use('/uploads', express.static(path.join(process.cwd(), '/uploads')));
+app.use('/api/invoices', invoiceRouter);
+
 
 const PORT = 4000;
 
