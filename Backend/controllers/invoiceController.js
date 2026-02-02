@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
-import invoice from "../models/Invoicemodel";
 import { getAuth } from "@clerk/express";
 import path from "path";
+import Invoice from "../models/invoiceModel.js";
+
 
 const API_BASE = 'http://localhost:4000';
 

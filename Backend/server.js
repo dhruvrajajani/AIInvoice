@@ -8,6 +8,7 @@ import { clerkMiddleware } from '@clerk/express'
 import { connectDB } from './config/db.js';
 import path from 'path';
 import invoiceRouter from './routes/invoiceRouter.js';
+import aiinvoiceRouter from './routes/aiinvoiceRouter.js';
 const app = express();
 
 
@@ -24,7 +25,7 @@ connectDB();
 //routes
 app.use('/uploads', express.static(path.join(process.cwd(), '/uploads')));
 app.use('/api/invoices', invoiceRouter);
-
+app.use('/api/ai', aiinvoiceRouter);
 
 const PORT = 4000;
 
