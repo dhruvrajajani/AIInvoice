@@ -20,5 +20,5 @@ const businessProfileSchema = new mongoose.Schema({
     defaultTaxPercentage:{ type: Number, required: false, default: 18 },
 }, { timestamps: true });
 
-const BusinessProfile = mongoose.model.BusinessProfile || mongoose.model('BusinessProfile', businessProfileSchema); 
+const BusinessProfile = mongoose.models.BusinessProfile || mongoose.model('BusinessProfile', businessProfileSchema);
 export default BusinessProfile;

@@ -1,9 +1,29 @@
 import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home.jsx";
+import { RedirectToSignIn, SignedIn, SignedOut } from "@clerk/clerk-react";
+import AppShell from "./components/AppShell.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+
+const clerkProtected = (Children) => (
+  <>
+    <SignedIn>{Children}</SignedIn>
+    <SignedOut>
+      <RedirectToSignIn />
+    </SignedOut>
+  </>
+);
 
 const App = () => {
   return (
-    <div>
-      <h1 className="text-3xl font-bold underline">Hello world!</h1>
+    <div className="min-h-screen max-w-full overflow-x-hidden">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/app" element={clerkProtected(<AppShell />)}>
+          <Route index element={<Dashboard />} />
+          <Route path="dashboard" element={<Dashboard />} />
+        </Route>
+      </Routes>
     </div>
   );
 };

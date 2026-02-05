@@ -29,6 +29,9 @@ const InvoiceSchema = new mongoose.Schema({
       address: { type: String, default: "" },
       phone: { type: String, default: "" },
     },
+
+    items: { type: [ItemSchema], default: [] },
+
     currency: { type: String, default: "INR" },
     status: { type: String, enum: ["draft", "unpaid", "paid", "overdue"], default: "draft" },
 
@@ -48,5 +51,5 @@ const InvoiceSchema = new mongoose.Schema({
 },
 { timestamps: true });
 
-const invoice = mongoose.model.invoice || mongoose.model("invoice", InvoiceSchema);
-export default invoice;
+const Invoice = mongoose.models.Invoice || mongoose.model("Invoice", InvoiceSchema);
+export default Invoice;
